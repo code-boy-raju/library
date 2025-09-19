@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Personal Book Library</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="logo">
+        <div class="mark">B</div>
+        <div>
+          <div class="title">My Book Library</div>
+          <div class="subtitle">Manage books, categories & borrowing history</div>
+        </div>
+      </div>
+
+      <div style="margin-left:auto" class="muted-very">Local-only app • data stored in browser</div>
+    </header>
+
+    <div class="controls">
+      <div class="left-controls">
+        <input id="search" type="search" placeholder="Search by title or author..." title="Type to search" />
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+        </select>
+        <select id="sortBy">
+          <option value="added_desc">Newest</option>
+          <option value="title_asc">Title A–Z</option>
+          <option value="title_desc">Title Z–A</option>
+          <option value="author_asc">Author A–Z</option>
+        </select>
+      </div>
+
+      <div class="right-controls">
+        <button id="importBtn" class="btn-muted small">Import JSON</button>
+        <button id="exportBtn" class="btn-muted small">Export JSON</button>
+        <button id="addBookBtn" class="small">+ Add Book</button>
+      </div>
+    </div>
+
+    <main class="main">
+      <!-- left - book list -->
+      <section>
+        <div id="cards" class="cards" aria-live="polite"></div>
+        <div id="noBooks" class="center muted-very" style="padding:16px;display:none">No books yet — add your first book.</div>
+      </section>
+
+      <!-- right - add/edit form + history -->
+      <aside class="right-panel">
+        <div class="panel-section">
+          <div class="space-between">
+            <strong>Book Form</strong>
+            <small class="muted">Add or edit a book</small>
+          </div>
+
+          <div style="margin-top:8px">
+            <label class="block">Title</label>
+            <input id="titleInput" type="text" placeholder="Book title" />
+            <label class="block">Author</label>
+            <input id="authorInput" type="text" placeholder="Author name" />
+            <label class="block">Categories (comma-separated)</label>
+            <input id="categoriesInput" type="text" placeholder="e.g. Fiction, Mystery" />
+            <label class="block">Notes / Description</label>
+            <textarea id="notesInput" placeholder="Short notes about the book"></textarea>
+
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button id="saveBtn">Save Book</button>
+              <button id="clearBtn" class="btn-muted">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="space-between">
+            <strong>Borrowing</strong>
+            <small class="muted">Mark borrow or return</small>
+          </div>
+          <div style="margin-top:10px">
+            <label class="block">Select book</label>
+            <select id="borrowSelect"><option value="">-- choose a book --</option></select>
+
+            <label class="block" style="margin-top:8px">Borrower name</label>
+            <input id="borrowerInput" type="text" placeholder="Person who borrows" />
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button id="borrowBtn" class="small">Borrow</button>
+              <button id="returnBtn" class="small btn-muted">Return</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="space-between">
+            <strong>Recent Activity</strong>
+            <small class="muted">Borrow / return history</small>
+          </div>
+          <div class="history-list" id="historyList" aria-live="polite"></div>
+          <div style="margin-top:8px">
+            <button id="clearHistoryBtn" class="btn-muted small">Clear History</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="space-between">
+            <strong>Quick Stats</strong>
+            <small class="muted">Snapshot</small>
+          </div>
+          <div style="margin-top:8px" id="stats">
+            <div class="muted">Total books: <span id="statTotal">0</span></div>
+            <div class="muted">Borrowed now: <span id="statBorrowed">0</span></div>
+            <div class="muted">Categories: <span id="statCats">0</span></div>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+    Copyright &copy; developed by raju All rights reserved
+    </footer>
+  </div>
+
+  <!-- ----------------- App scripts ----------------- -->
+<script src="script.js"></script>
+</body>
+</html>
